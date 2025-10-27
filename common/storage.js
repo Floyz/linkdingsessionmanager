@@ -9,7 +9,8 @@ class StorageManager {
       LINKDING_URL: 'linkding_url',
       API_TOKEN: 'api_token',
       ACTIVE_SESSION: 'active_session',
-      TAB_MAPPINGS: 'tab_mappings'
+      TAB_MAPPINGS: 'tab_mappings',
+      PREFERENCES: 'preferences'
     };
   }
 
@@ -238,6 +239,44 @@ class StorageManager {
     } catch (error) {
       console.error('Debug storage error:', error);
       return null;
+    }
+  }
+
+  /**
+   * Get user preferences
+   */
+  async getPreferences() {
+    try {
+      const result = await browser.storage.sync.get(this.STORAGE_KEYS.PREFERENCES);
+      return result[this.STORAGE_KEYS.PREFERENCES] || {
+        bundleSortBy: 'name',
+        bundleSortOrder: 'asc',
+        bookmarkSortBy: 'dateAdded',
+        bookmarkSortOrder: 'desc'
+      };
+    } catch (error) {
+      console.error('Error getting preferences:', error);
+      return {
+        bundleSortBy: 'name',
+        bundleSortOrder: 'asc',
+        bookmarkSortBy: 'dateAdded',
+        bookmarkSortOrder: 'desc'
+      };
+    }
+  }
+
+  /**
+   * Save user preferences
+   */
+  async savePreferences(preferences) {
+    try {
+      await browser.storage.sync.set({
+        [this.STORAGE_KEYS.PREFERENCES]: preferences
+      });
+      return true;
+    } catch (error) {
+      console.error('Error saving preferences:', error);
+      return false;
     }
   }
 }

@@ -9,7 +9,20 @@
 <body>
     <div class="sidebar-container">
         <header class="sidebar-header">
-            <h1>LinkTabs</h1>
+            <div class="header-content">
+                <h1>LinkTabs</h1>
+                <button id="openSettings" class="btn-settings" title="Open settings">
+                    ⚙️
+                </button>
+            </div>
+            <div class="mode-switcher">
+                <button id="modeBundles" class="mode-btn active" data-mode="bundles">
+                    📦 Bundles
+                </button>
+                <button id="modeAllBookmarks" class="mode-btn" data-mode="all-bookmarks">
+                    🔖 All Bookmarks
+                </button>
+            </div>
             <div class="session-status" id="sessionStatus">
                 <span class="status-indicator" id="statusIndicator"></span>
                 <span class="status-text" id="statusText">No active session</span>
@@ -36,8 +49,21 @@
             </div>
 
             <div id="mainContent" class="main-content hidden">
+                <!-- Mode: Bundles -->
+                <div id="bundlesMode" class="mode-content">
                 <div class="session-controls">
-                    <button id="endSessionBtn" class="btn btn-danger hidden">End Session</button>
+                    <div class="session-status-display" id="sessionStatusDisplay">
+                        <span class="session-status-icon" id="sessionStatusIcon">⚪</span>
+                        <span class="session-status-text" id="sessionStatusText">No active session</span>
+                    </div>
+                    <div class="session-actions">
+                        <button id="endSessionBtn" class="btn btn-danger hidden">End Session</button>
+                        <button id="quickStartBtn" class="btn btn-primary">Quick Start Session</button>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search bookmarks...">
                 </div>
 
                 <div class="bundles-section">
@@ -47,24 +73,45 @@
                             <span>🔄</span>
                         </button>
                     </div>
-                    
-                    <div id="bundlesList" class="bundles-list">
-                        <!-- Bundles will be populated here -->
+                        
+                        <div id="bundlesList" class="bundles-list">
+                            <!-- Bundles will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="current-tab-section">
+                        <h3>Current Tab</h3>
+                        <div id="currentTabInfo" class="current-tab-info">
+                            <p class="tab-url" id="currentTabUrl">No active tab</p>
+                            <div id="activeBundleHint" class="active-bundle-hint hidden">
+                                <span class="hint-icon">ℹ️</span>
+                                <span class="hint-text">Will be added to active session bundle</span>
+                            </div>
+                            <div class="tab-actions">
+                                <button id="addToBundleBtn" class="btn btn-primary btn-sm" disabled>
+                                    Add to Bundle
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="current-tab-section">
-                    <h3>Current Tab</h3>
-                    <div id="currentTabInfo" class="current-tab-info">
-                        <p class="tab-url" id="currentTabUrl">No active tab</p>
-                        <div id="activeBundleHint" class="active-bundle-hint hidden">
-                            <span class="hint-icon">ℹ️</span>
-                            <span class="hint-text">Will be added to active session bundle</span>
-                        </div>
-                        <div class="tab-actions">
-                            <button id="addToBundleBtn" class="btn btn-primary btn-sm" disabled>
-                                Add to Bundle
+                <!-- Mode: All Bookmarks -->
+                <div id="allBookmarksMode" class="mode-content hidden">
+                    <div class="search-section">
+                        <input type="text" id="searchAllInput" class="search-input" placeholder="Search bookmarks by title, URL, tags...">
+                    </div>
+
+                    <div class="all-bookmarks-section">
+                        <div class="section-header">
+                            <h2>All Bookmarks</h2>
+                            <button id="refreshAllBtn" class="btn btn-icon" title="Refresh bookmarks">
+                                <span>🔄</span>
                             </button>
+                        </div>
+                        
+                        <div id="allBookmarksList" class="all-bookmarks-list">
+                            <!-- All bookmarks will be populated here -->
                         </div>
                     </div>
                 </div>

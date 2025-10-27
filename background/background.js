@@ -12,9 +12,13 @@ class SessionManager {
     this.isSessionActive = false;
     this.activeBundleId = null;
     this.activeBundleName = null;
-    this.activeWindowId = null;  // Track which window the session is active in
+    this.activeWindowId = null;  // Track which window the session is active in (legacy single session)
+    this.activeSessions = new Map();  // Map of windowId -> {bundleId, bundleName, tabMappings}
     this.tabMappings = new Map();
     this.pendingTabs = new Set(); // Track tabs waiting for page to load
+    this.urlChangeTabs = new Set(); // Track tabs with URL changes waiting for complete
+    this.isEndingSession = false; // Flag to prevent bookmark deletion during session end
+    this.endingSessionWindows = new Set(); // Track which windows are ending their sessions
     this.debouncedTabCreate = Utils.debounce(this.handleTabCreated.bind(this), 500);
     this.debouncedTabRemove = Utils.debounce(this.handleTabRemoved.bind(this), 500);
     
@@ -37,17 +41,20 @@ class SessionManager {
 
   async clearAllSessionState() {
     try {
-      // Clear active session
+      // Clear active session (legacy)
       this.isSessionActive = false;
       this.activeBundleId = null;
       this.activeBundleName = null;
       this.activeWindowId = null;
       this.tabMappings.clear();
+      this.activeSessions.clear();
       this.pendingTabs.clear();
-      
+      this.urlChangeTabs.clear();
+      this.endingSessionWindows.clear();
+
       // Clear from storage
       await storage.clearActiveSession();
-      
+
       console.log('Previous session state cleared');
     } catch (error) {
       console.error('Error clearing session state:', error);
@@ -60,6 +67,23 @@ class SessionManager {
     // Don't debounce onUpdated - we need to check changeInfo and tab objects directly
     browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
       this.handleTabUpdated(tabId, changeInfo, tab);
+    });
+    
+    // Listen for window removal to clean up sessions
+    browser.windows.onRemoved.addListener((windowId) => {
+      console.log(`Window ${windowId} closed, checking for active session...`);
+      if (this.activeSessions.has(windowId)) {
+        console.log(`Found active session for window ${windowId}, cleaning up...`);
+        this.activeSessions.delete(windowId);
+        
+        // Update legacy single-session state
+        if (this.activeSessions.size === 0) {
+          this.isSessionActive = false;
+          this.activeBundleId = null;
+          this.activeBundleName = null;
+          this.activeWindowId = null;
+        }
+      }
     });
     
     // Listen for extension startup to clear any stale sessions
@@ -80,8 +104,15 @@ class SessionManager {
     try {
       switch (message.action) {
         case 'getBundles':
-          const bundles = await api.getBundles();
-          sendResponse({ success: true, data: bundles });
+          try {
+            console.log('Loading bundles from API...');
+            const bundles = await api.getBundles();
+            console.log('Bundles loaded successfully:', bundles.length, 'bundles');
+            sendResponse({ success: true, data: bundles });
+          } catch (error) {
+            console.error('Error loading bundles:', error);
+            sendResponse({ success: false, error: error.message, data: [] });
+          }
           break;
 
         case 'getBookmarksForBundle':
@@ -95,33 +126,34 @@ class SessionManager {
           break;
 
         case 'endSession':
-          const endResult = await this.endSession();
+          const endResult = await this.endSession(message.windowId);
           sendResponse(endResult);
           break;
 
         case 'getSessionStatus':
-          console.log('getSessionStatus called - isActive:', this.isSessionActive, 'bundleId:', this.activeBundleId, 'bundleName:', this.activeBundleName, 'windowId:', this.activeWindowId);
-          
-          // Check if current window matches the session window
           let isActiveInThisWindow = false;
-          if (this.isSessionActive) {
-            try {
-              const currentWindow = await browser.windows.getCurrent();
-              isActiveInThisWindow = (currentWindow.id === this.activeWindowId);
-            } catch (error) {
-              console.error('Error getting current window:', error);
-            }
+          let bundleId = null;
+          let bundleName = null;
+          
+          if (message.windowId && this.activeSessions.has(message.windowId)) {
+            // Check if there's a session for this window
+            const session = this.activeSessions.get(message.windowId);
+            isActiveInThisWindow = true;
+            bundleId = session.bundleId;
+            bundleName = session.bundleName;
           }
           
-          sendResponse({
+          const sessionResult = {
             success: true,
             data: {
-              isActive: this.isSessionActive && isActiveInThisWindow,
-              bundleId: this.activeBundleId,
-              bundleName: this.activeBundleName,
-              windowId: this.activeWindowId
+              isActive: isActiveInThisWindow,
+              bundleId: bundleId,
+              bundleName: bundleName,
+              windowId: message.windowId
             }
-          });
+          };
+          
+          sendResponse(sessionResult);
           break;
 
         case 'addCurrentTabToBundle':
@@ -132,6 +164,12 @@ class SessionManager {
         case 'removeBookmarkFromBundle':
           const removeResult = await this.removeBookmarkFromBundle(message.bookmarkId);
           sendResponse(removeResult);
+          break;
+
+        case 'preferencesUpdated':
+          // Notify all UI components to refresh
+          this.broadcastRefreshEvent();
+          sendResponse({ success: true });
           break;
 
         default:
@@ -156,21 +194,66 @@ class SessionManager {
         return { success: false, error: 'Bundle not found' };
       }
 
-      // Get current window ID for session scope
+      // Get current window and check if it has existing tabs
       const currentWindow = await browser.windows.getCurrent();
-      this.activeWindowId = currentWindow.id;
+      const existingTabs = await browser.tabs.query({ windowId: currentWindow.id });
+      
+      // Filter out internal/extension pages to check for meaningful tabs
+      const validExistingTabs = existingTabs.filter(tab => 
+        tab.url && 
+        !tab.url.startsWith('about:') && 
+        !tab.url.startsWith('moz-extension:') &&
+        !tab.url.startsWith('chrome-extension:') &&
+        !tab.url.startsWith('chrome:')
+      );
+      
+      let targetWindowId;
+      let firstTabIdToClose = null;
+      
+      // If there are existing tabs, create a new window for the session
+      if (validExistingTabs.length > 0) {
+        console.log(`Window has ${validExistingTabs.length} existing tabs, creating new window for session`);
+        
+        // Create a new window for the session (without immediately opening a tab)
+        // We'll open the tabs in it and then remove any blank tab
+        const newWindow = await browser.windows.create({
+          type: 'normal',
+          focused: true,
+          state: currentWindow.state || 'maximized' // Preserve window state
+        });
+        
+        targetWindowId = newWindow.id;
+        this.activeWindowId = newWindow.id; // Set immediately so session window tracking works
+        
+        console.log(`Setting activeWindowId to new window: ${newWindow.id}`);
+        
+        // Get tabs in the new window - there should be one blank tab
+        const newWindowTabs = await browser.tabs.query({ windowId: newWindow.id });
+        if (newWindowTabs.length > 0) {
+          firstTabIdToClose = newWindowTabs[0].id;
+        }
+      } else {
+        // Use current window if it's empty or only has internal tabs
+        targetWindowId = currentWindow.id;
+        this.activeWindowId = currentWindow.id; // Set immediately so session window tracking works
+        console.log(`Setting activeWindowId to current window: ${currentWindow.id}`);
+      }
 
       // Get bookmarks for this bundle
-      const bookmarks = await api.getBookmarksForBundle(bundleId);
+      let bookmarks = await api.getBookmarksForBundle(bundleId);
       
-      // Open all bookmarks in new tabs in the current window
+      // Sort bookmarks according to user preferences
+      const preferences = await storage.getPreferences();
+      bookmarks = this.sortBookmarks(bookmarks, preferences);
+      
+      // Open all bookmarks in new tabs in the session window
       const openedTabs = [];
       for (const bookmark of bookmarks) {
         try {
           const tab = await browser.tabs.create({
             url: bookmark.url,
             active: false,
-            windowId: this.activeWindowId
+            windowId: targetWindowId
           });
           
           // Store mapping (DO NOT update bookmarks on session start)
@@ -182,15 +265,44 @@ class SessionManager {
           console.warn(`Failed to open bookmark ${bookmark.url}:`, error);
         }
       }
+      
+      // Close the initial blank tab if it exists
+      if (firstTabIdToClose) {
+        try {
+          await browser.tabs.remove(firstTabIdToClose);
+          console.log(`Closed initial blank tab ${firstTabIdToClose}`);
+        } catch (error) {
+          console.warn(`Failed to close initial tab:`, error);
+        }
+      }
+      
+      // We cannot directly open the sidebar from background script
+      // The user will need to open it manually, or we could send a message
+      console.log('New window created with session. Please open the sidebar manually if needed.');
 
       // Note: We don't call trackExistingTabs anymore to avoid unnecessary bookmark updates
 
-      // Set session state
+      // Set session state for this window
+      const windowTabMappings = new Map();
+      for (const tab of openedTabs) {
+        const bookmark = bookmarks.find(b => b.url === tab.url);
+        if (bookmark) {
+          windowTabMappings.set(tab.id, bookmark.id);
+        }
+      }
+      
+      this.activeSessions.set(targetWindowId, {
+        bundleId: bundleId,
+        bundleName: bundle.name,
+        tabMappings: windowTabMappings
+      });
+      
+      // Also set legacy single-session state for backwards compatibility
       this.isSessionActive = true;
       this.activeBundleId = bundleId;
       this.activeBundleName = bundle.name;
 
-      console.log(`SESSION STATUS UPDATED - isActive: ${this.isSessionActive}, bundleId: ${this.activeBundleId}, bundleName: ${this.activeBundleName}, windowId: ${this.activeWindowId}`);
+      console.log(`SESSION STATUS UPDATED - Window: ${targetWindowId}, bundleId: ${bundleId}, bundleName: ${bundle.name}, totalSessions: ${this.activeSessions.size}`);
       console.log(`Session started: Bundle ${bundleId} (${bundle.name}), ${openedTabs.length} tabs opened`);
 
       await storage.setActiveSession({
@@ -199,6 +311,9 @@ class SessionManager {
         windowId: this.activeWindowId,
         startTime: Date.now()
       });
+      
+      // Broadcast session status change to all sidebars
+      this.broadcastSessionStatusChange();
 
       await Utils.showNotification(
         'LinkTabs',
@@ -219,20 +334,33 @@ class SessionManager {
     }
   }
 
-  async endSession() {
+  async endSession(windowId) {
     try {
-      if (!this.isSessionActive) {
-        return { success: false, error: 'No active session' };
+      if (!windowId || !this.activeSessions.has(windowId)) {
+        return { success: false, error: 'No active session in this window' };
       }
 
+      const session = this.activeSessions.get(windowId);
+      
+      // Set flag to prevent bookmark deletion during tab closing
+      this.isEndingSession = true;
+      this.endingSessionWindows.add(windowId);
+
       // Close all tracked tabs in the session window
-      const tabsToClose = Array.from(this.tabMappings.keys());
+      let windowTabs;
+      try {
+        windowTabs = await browser.tabs.query({ windowId: windowId });
+      } catch (error) {
+        console.warn(`Window ${windowId} already closed or not found:`, error);
+        windowTabs = [];
+      }
       
-      // Get all tabs in the session window to ensure we only close tracked tabs
-      const windowTabs = await browser.tabs.query({ windowId: this.activeWindowId });
-      const trackedTabs = windowTabs.filter(tab => this.tabMappings.has(tab.id));
+      const trackedTabs = windowTabs.filter(tab => session.tabMappings.has(tab.id));
       
-      for (const tab of trackedTabs) {
+      // If no tracked tabs, try closing ALL tabs in the window
+      const tabsToClose = trackedTabs.length > 0 ? trackedTabs : windowTabs;
+      
+      for (const tab of tabsToClose) {
         try {
           await browser.tabs.remove(tab.id);
         } catch (error) {
@@ -240,14 +368,35 @@ class SessionManager {
         }
       }
 
-      // Clear session state
-      this.isSessionActive = false;
-      this.activeBundleId = null;
-      this.activeBundleName = null;
-      this.activeWindowId = null;
-      this.tabMappings.clear();
+      // Wait a brief moment for tab close events to fire
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Clear session state for this window
+      this.activeSessions.delete(windowId);
+      
+      // Update legacy single-session state
+      if (this.activeSessions.size === 0) {
+        this.isSessionActive = false;
+        this.activeBundleId = null;
+        this.activeBundleName = null;
+        this.activeWindowId = null;
+      } else {
+        // Set to the first remaining session
+        const firstSession = Array.from(this.activeSessions.values())[0];
+        this.isSessionActive = true;
+        this.activeBundleId = firstSession.bundleId;
+        this.activeBundleName = firstSession.bundleName;
+        // activeWindowId stays as the first created session
+      }
+      
+      // Clear the flag
+      this.isEndingSession = false;
+      this.endingSessionWindows.delete(windowId);
 
       await storage.clearActiveSession();
+      
+      // Broadcast session status change to all sidebars
+      await this.broadcastSessionStatusChange();
 
       await Utils.showNotification(
         'LinkTabs',
@@ -304,14 +453,51 @@ class SessionManager {
       return;
     }
 
+    // Find which session contains this tab
+    let session = null;
+    let windowId = null;
+    for (const [wId, s] of this.activeSessions.entries()) {
+      if (s.tabMappings.has(tabId)) {
+        session = s;
+        windowId = wId;
+        break;
+      }
+    }
+
+    if (!session) {
+      console.log(`Tab ${tabId} not found in any session`);
+      return;
+    }
+
+    // Don't delete bookmarks if we're in the process of ending the session for this window
+    if (this.endingSessionWindows.has(windowId)) {
+      console.log(`Tab ${tabId} removed during session end for window ${windowId} - skipping bookmark deletion`);
+      session.tabMappings.delete(tabId);
+      await storage.removeTabMapping(tabId);
+      return;
+    }
+
     try {
-      const bookmarkId = this.tabMappings.get(tabId);
+      const bookmarkId = session.tabMappings.get(tabId);
       if (bookmarkId) {
-        // Remove bookmark from Linkding
+        // Check if the tab was removed because the window was closed
+        const windows = await browser.windows.getAll();
+        const windowStillExists = windows.some(w => w.id === windowId);
+        
+        if (!windowStillExists) {
+          console.log(`Window ${windowId} closed, skipping bookmark deletion for tab ${tabId}`);
+          session.tabMappings.delete(tabId);
+          await storage.removeTabMapping(tabId);
+          // Clean up the session
+          this.activeSessions.delete(windowId);
+          return;
+        }
+        
+        // Remove bookmark from Linkding only if window is still open
         await api.deleteBookmark(bookmarkId);
         
         // Remove mapping
-        this.tabMappings.delete(tabId);
+        session.tabMappings.delete(tabId);
         await storage.removeTabMapping(tabId);
 
         console.log(`Removed tab from bundle: ${tabId}`);
@@ -325,37 +511,49 @@ class SessionManager {
   }
 
   async handleTabUpdated(tabId, changeInfo, tab) {
-    // Process: URL changes OR status changes to 'complete' for pending tabs
-    // This handles both navigation and initial page loads
+    console.log(`Tab ${tabId} update - URL changed: ${changeInfo.url}, Status: ${changeInfo.status}, Current status: ${tab?.status}`);
+    
     if (!tab) {
       return;
     }
     
-    // Only handle URL changes OR if this is a pending tab that just finished loading
-    const isURLChange = changeInfo.url;
+    // If URL changed and page is loading, mark it for processing when complete
+    if (changeInfo.url && tab.status === 'loading') {
+      const existingBookmarkId = this.tabMappings.get(tabId);
+      if (existingBookmarkId && this.isSessionActive && tab.windowId === this.activeWindowId) {
+        this.urlChangeTabs.add(tabId);
+        console.log(`Tab ${tabId} URL changed to ${tab.url}, waiting for page to complete`);
+      }
+      return;
+    }
+    
+    // Process when page completes (for pending tabs or tabs with URL changes)
     const isPendingTab = this.pendingTabs.has(tabId);
-    const isStatusChangeToComplete = changeInfo.status === 'complete';
+    const isUrlChangedTab = this.urlChangeTabs.has(tabId);
+    const isComplete = tab.status === 'complete';
     
-    if (!isURLChange && !(isPendingTab && isStatusChangeToComplete)) {
+    if (!isComplete) {
       return;
     }
     
-    // Wait for page to finish loading before proceeding
-    // Skip if page is still loading (to get correct titles and prevent duplicate updates)
-    if (tab.status === 'loading') {
-      console.log(`Tab ${tabId} still loading, will update when complete`);
+    // Only process if: URL changed (tab marked as urlChange) OR pending tab OR URL change event
+    const isURLChange = changeInfo.url;
+    const shouldProcess = isUrlChangedTab || isPendingTab || isURLChange;
+    
+    if (!shouldProcess) {
       return;
     }
-
+    
     // Only handle during active sessions and in the active session window
     if (!this.isSessionActive || tab.windowId !== this.activeWindowId || !Utils.isValidTabUrl(tab.url)) {
       return;
     }
 
-    console.log(`Tab ${tabId} updated - URL: ${tab.url}, Status: ${tab.status}, Change: ${isURLChange ? 'URL' : 'Status'}`);
+    console.log(`Tab ${tabId} - Processing: URL=${tab.url}, isUrlChangedTab=${isUrlChangedTab}, isPending=${isPendingTab}`);
 
     try {
       const existingBookmarkId = this.tabMappings.get(tabId);
+      console.log(`Tab ${tabId} mapping: bookmarkId=${existingBookmarkId}, hasMapping=${!!existingBookmarkId}`);
       
       if (existingBookmarkId) {
         // Tab is already tracked - update the existing bookmark WITHOUT changing tags
@@ -370,6 +568,12 @@ class SessionManager {
         
         await api.updateBookmark(existingBookmarkId, bookmarkData);
         console.log(`Successfully updated bookmark for tab ${tabId} (tags preserved)`);
+        
+        // Clear URL change tracking for this tab
+        this.urlChangeTabs.delete(tabId);
+        
+        // Notify UI components to refresh
+        this.broadcastRefreshEvent();
         
       } else {
         // Check if this is a pending tab waiting to be created
@@ -427,6 +631,49 @@ class SessionManager {
     } catch (error) {
       // No listeners available (ignore)
     }
+  }
+
+  async broadcastSessionStatusChange() {
+    // Use storage change event to notify all windows
+    try {
+      // Trigger a storage update to notify all listeners
+      await browser.storage.local.set({
+        'sessionStatusUpdateTrigger': Date.now()
+      });
+    } catch (error) {
+      console.error('Error broadcasting session status change:', error);
+    }
+  }
+
+  sortBookmarks(bookmarks, preferences) {
+    const sortBy = preferences.bookmarkSortBy || 'dateAdded';
+    const sortOrder = preferences.bookmarkSortOrder || 'desc';
+    const ascending = sortOrder === 'asc';
+    
+    bookmarks.sort((a, b) => {
+      let comparison = 0;
+      
+      switch (sortBy) {
+        case 'title':
+          comparison = (a.title || a.url || '').localeCompare(b.title || b.url || '');
+          break;
+        case 'lastModified':
+          comparison = (a.date_modified || a.date_added || a.date_created || '').localeCompare(
+            b.date_modified || b.date_added || b.date_created || ''
+          );
+          break;
+        case 'dateAdded':
+        default:
+          comparison = (a.date_added || a.date_created || '').localeCompare(
+            b.date_added || b.date_created || ''
+          );
+          break;
+      }
+      
+      return ascending ? comparison : -comparison;
+    });
+    
+    return bookmarks;
   }
 
   async trackExistingTabs(bundleId, windowId) {

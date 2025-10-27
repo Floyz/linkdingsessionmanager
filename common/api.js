@@ -92,6 +92,62 @@ class LinkdingAPI {
   }
 
   /**
+   * Create a new bundle using the Linkding API
+   * https://linkding.link/api/#bundles
+   */
+  async createBundle(bundleData) {
+    try {
+      const payload = {
+        name: bundleData.name,
+        search: bundleData.search || '',
+        any_tags: bundleData.tag || '',
+        all_tags: '',
+        excluded_tags: '',
+        order: 0
+      };
+      
+      return await this.request('/api/bundles/', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+    } catch (error) {
+      console.error('Error creating bundle:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Update a bundle
+   * https://linkding.link/api/#bundles
+   */
+  async updateBundle(bundleId, bundleData) {
+    try {
+      return await this.request(`/api/bundles/${bundleId}/`, {
+        method: 'PATCH',
+        body: JSON.stringify(bundleData)
+      });
+    } catch (error) {
+      console.error('Error updating bundle:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Delete a bundle
+   * https://linkding.link/api/#bundles
+   */
+  async deleteBundle(bundleId) {
+    try {
+      return await this.request(`/api/bundles/${bundleId}/`, {
+        method: 'DELETE'
+      });
+    } catch (error) {
+      console.error('Error deleting bundle:', error);
+      throw error;
+    }
+  }
+
+  /**
    * Get bookmarks for a specific bundle
    */
   async getBookmarksForBundle(bundleId) {

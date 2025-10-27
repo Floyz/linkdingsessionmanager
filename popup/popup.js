@@ -30,6 +30,7 @@ class PopupManager {
     this.endSessionBtn = document.getElementById('endSessionBtn');
     this.refreshBtn = document.getElementById('refreshBtn');
     this.openOptions = document.getElementById('openOptions');
+    this.openSettingsBtn = document.getElementById('openSettings');
     this.openSidebar = document.getElementById('openSidebar');
     this.retryBtn = document.getElementById('retryBtn');
     
@@ -42,6 +43,7 @@ class PopupManager {
     this.refreshBtn.addEventListener('click', () => this.loadBundles());
     this.endSessionBtn.addEventListener('click', () => this.endSession());
     this.openOptions.addEventListener('click', () => this.openOptionsPage());
+    this.openSettingsBtn.addEventListener('click', () => this.openOptionsPage());
     this.openSidebar.addEventListener('click', () => this.openSidebarPanel());
     this.retryBtn.addEventListener('click', () => this.initialize());
   }
@@ -139,10 +141,6 @@ class PopupManager {
 
   async endSession() {
     try {
-      if (!confirm('Are you sure you want to end the current session? This will close all tracked tabs.')) {
-        return;
-      }
-
       const response = await this.sendMessage({ action: 'endSession' });
       
       if (response.success) {

@@ -23,6 +23,14 @@ class OptionsManager {
     this.statusIcon = this.statusDiv.querySelector('.status-icon');
     this.statusText = this.statusDiv.querySelector('.status-text');
     this.helpLink = document.getElementById('helpLink');
+
+    // Preferences form elements
+    this.preferencesForm = document.getElementById('preferencesForm');
+    this.bundleSortBy = document.getElementById('bundleSortBy');
+    this.bundleSortOrder = document.getElementById('bundleSortOrder');
+    this.bookmarkSortBy = document.getElementById('bookmarkSortBy');
+    this.bookmarkSortOrder = document.getElementById('bookmarkSortOrder');
+    this.savePreferencesBtn = document.getElementById('savePreferences');
   }
 
   bindEvents() {
@@ -31,6 +39,7 @@ class OptionsManager {
     this.debugBtn.addEventListener('click', () => this.debugStorage());
     this.toggleBtn.addEventListener('click', () => this.toggleTokenVisibility());
     this.helpLink.addEventListener('click', (e) => this.showHelp(e));
+    this.savePreferencesBtn.addEventListener('click', () => this.handleSavePreferences());
     
     // Auto-save on input change (with debounce)
     const debouncedSave = Utils.debounce(() => this.autoSave(), 1000);
@@ -47,9 +56,57 @@ class OptionsManager {
       if (settings.url && settings.token) {
         this.showStatus('Settings loaded', 'success');
       }
+
+      // Load preferences
+      await this.loadPreferences();
     } catch (error) {
       console.error('Error loading settings:', error);
       this.showStatus('Error loading settings', 'error');
+    }
+  }
+
+  async loadPreferences() {
+    try {
+      const preferences = await this.storage.getPreferences();
+      
+      // Load bundle preferences
+      this.bundleSortBy.value = preferences.bundleSortBy || 'name';
+      this.bundleSortOrder.value = preferences.bundleSortOrder || 'asc';
+      
+      // Load bookmark preferences
+      this.bookmarkSortBy.value = preferences.bookmarkSortBy || 'dateAdded';
+      this.bookmarkSortOrder.value = preferences.bookmarkSortOrder || 'desc';
+    } catch (error) {
+      console.error('Error loading preferences:', error);
+    }
+  }
+
+  async handleSavePreferences() {
+    try {
+      const preferences = {
+        bundleSortBy: this.bundleSortBy.value,
+        bundleSortOrder: this.bundleSortOrder.value,
+        bookmarkSortBy: this.bookmarkSortBy.value,
+        bookmarkSortOrder: this.bookmarkSortOrder.value
+      };
+
+      const success = await this.storage.savePreferences(preferences);
+      
+      if (success) {
+        this.showStatus('Preferences saved successfully!', 'success');
+        
+        // Send message to refresh sidebar and popup
+        try {
+          await browser.runtime.sendMessage({ action: 'preferencesUpdated' });
+        } catch (err) {
+          console.error('Error sending refresh message:', err);
+        }
+      } else {
+        this.showStatus('Error saving preferences', 'error');
+      }
+    } catch (error) {
+      console.error('Error saving preferences:', error);
+      this.showStatus('Error: ' + error.message, 'error');
     }
   }
 

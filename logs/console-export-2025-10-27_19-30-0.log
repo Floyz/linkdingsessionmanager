@@ -1,0 +1,792 @@
+Window has 1 existing tabs, creating new window for session background.js:204:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Setting activeWindowId to new window: 10234 background.js:217:17
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+Tab 600 update - URL changed: undefined, Status: loading, Current status: loading background.js:437:13
+Found 4 bookmarks for bundle 3 api.js:158:15
+Tab created event received 4 sidebar.js:77:15
+No active session, updating quick start button 4 sidebar.js:79:17
+Tab 601 update - URL changed: undefined, Status: loading, Current status: loading background.js:437:13
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab 602 update - URL changed: undefined, Status: loading, Current status: loading background.js:437:13
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Tab 603 update - URL changed: undefined, Status: loading, Current status: loading background.js:437:13
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab created event received sidebar.js:77:15
+No active session, updating quick start button sidebar.js:79:17
+Tab 600 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Tab 600 update - URL changed: https://www.qwant.com/, Status: loading, Current status: loading background.js:437:13
+Tab URL updated to valid URL, updating quick start button 4 sidebar.js:102:19
+Tab 604 update - URL changed: undefined, Status: loading, Current status: loading background.js:437:13
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+Tab removed event received sidebar.js:85:15
+No active session, updating quick start button sidebar.js:87:17
+Tab removed event received sidebar.js:85:15
+No active session, updating quick start button sidebar.js:87:17
+Tab removed event received sidebar.js:85:15
+No active session, updating quick start button sidebar.js:87:17
+Tab removed event received sidebar.js:85:15
+No active session, updating quick start button sidebar.js:87:17
+Closed initial blank tab 600 background.js:262:19
+New window created with session. Please open the sidebar manually if needed. background.js:270:15
+SESSION STATUS UPDATED - isActive: true, bundleId: 3, bundleName: GouvInfo, windowId: 10234 background.js:279:15
+Session started: Bundle 3 (GouvInfo), 4 tabs opened background.js:280:15
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+Broadcasting sessionStatusChanged message... background.js:562:15
+Session status change broadcast sent background.js:564:15
+Updating quick start button - Total tabs: 30, Valid tabs: 29 sidebar.js:1267:15
+Updating quick start button - Total tabs: 78, Valid tabs: 78 sidebar.js:1267:15
+Updating quick start button - Total tabs: 2, Valid tabs: 1 sidebar.js:1267:15
+Updating quick start button - Total tabs: 40, Valid tabs: 40 sidebar.js:1267:15
+=== SIDEBAR: Received sessionStatusChanged message === sidebar.js:68:17
+Reloading session status... sidebar.js:69:17
+=== SIDEBAR: Session status reload complete === sidebar.js:71:17
+=== SIDEBAR: Received sessionStatusChanged message === 3 sidebar.js:68:17
+Reloading session status... sidebar.js:69:17
+=== SIDEBAR: Session status reload complete === sidebar.js:71:17
+Reloading session status... sidebar.js:69:17
+=== SIDEBAR: Session status reload complete === sidebar.js:71:17
+Reloading session status... sidebar.js:69:17
+=== SIDEBAR: Session status reload complete === sidebar.js:71:17
+=== getSessionStatus called === background.js:113:19
+Session active: true background.js:114:19
+Active window ID: 10234 background.js:115:19
+=== getSessionStatus called === background.js:113:19
+Session active: true background.js:114:19
+Active window ID: 10234 background.js:115:19
+=== getSessionStatus called === background.js:113:19
+Session active: true background.js:114:19
+Active window ID: 10234 background.js:115:19
+=== getSessionStatus called === background.js:113:19
+Session active: true background.js:114:19
+Active window ID: 10234 background.js:115:19
+=== updateSessionStatus called === sidebar.js:1189:13
+Status received: 
+Object { isActive: true, bundleId: 3, bundleName: "GouvInfo" }
+sidebar.js:1190:13
+status.isActive: true sidebar.js:1191:13
+=== End updateSessionStatus ===
+sidebar.js:1192:13
+Setting session as ACTIVE in UI sidebar.js:1197:15
+Window comparison - Current: 10234, Session: 10234, Match: true background.js:123:23
+Result: ACTIVE IN THIS WINDOW background.js:124:23
+Sending response: 
+Object { success: true, data: {…} }
+background.js:142:19
+=== End getSessionStatus ===
+background.js:143:19
+Window comparison - Current: 10234, Session: 10234, Match: true background.js:123:23
+Result: ACTIVE IN THIS WINDOW background.js:124:23
+Sending response: 
+Object { success: true, data: {…} }
+background.js:142:19
+=== End getSessionStatus ===
+background.js:143:19
+Window comparison - Current: 10234, Session: 10234, Match: true background.js:123:23
+Result: ACTIVE IN THIS WINDOW background.js:124:23
+Sending response: 
+Object { success: true, data: {…} }
+background.js:142:19
+=== End getSessionStatus ===
+background.js:143:19
+Window comparison - Current: 10234, Session: 10234, Match: true background.js:123:23
+Result: ACTIVE IN THIS WINDOW background.js:124:23
+Sending response: 
+Object { success: true, data: {…} }
+background.js:142:19
+=== End getSessionStatus ===
+background.js:143:19
+Tab created: about:blank in window 10234, Session active: true, Valid URL: false background.js:366:13
+Tab 604 has invalid URL for now, marking as pending background.js:382:15
+Sidebar received session status response: 
+Object { success: true, data: {…} }
+sidebar.js:235:15
+=== updateSessionStatus called === sidebar.js:1189:13
+Status received: 
+Object { isActive: true, bundleId: 3, bundleName: "GouvInfo", windowId: 10234 }
+sidebar.js:1190:13
+status.isActive: true sidebar.js:1191:13
+=== End updateSessionStatus ===
+sidebar.js:1192:13
+Setting session as ACTIVE in UI sidebar.js:1197:15
+Sidebar received session status response: 
+Object { success: true, data: {…} }
+sidebar.js:235:15
+=== updateSessionStatus called === sidebar.js:1189:13
+Status received: 
+Object { isActive: true, bundleId: 3, bundleName: "GouvInfo", windowId: 10234 }
+sidebar.js:1190:13
+status.isActive: true sidebar.js:1191:13
+=== End updateSessionStatus ===
+sidebar.js:1192:13
+Setting session as ACTIVE in UI sidebar.js:1197:15
+Sidebar received session status response: 
+Object { success: true, data: {…} }
+sidebar.js:235:15
+=== updateSessionStatus called === sidebar.js:1189:13
+Status received: 
+Object { isActive: true, bundleId: 3, bundleName: "GouvInfo", windowId: 10234 }
+sidebar.js:1190:13
+status.isActive: true sidebar.js:1191:13
+=== End updateSessionStatus ===
+sidebar.js:1192:13
+Setting session as ACTIVE in UI sidebar.js:1197:15
+Sidebar received session status response: 
+Object { success: true, data: {…} }
+sidebar.js:235:15
+=== updateSessionStatus called === sidebar.js:1189:13
+Status received: 
+Object { isActive: true, bundleId: 3, bundleName: "GouvInfo", windowId: 10234 }
+sidebar.js:1190:13
+status.isActive: true sidebar.js:1191:13
+=== End updateSessionStatus ===
+sidebar.js:1192:13
+Setting session as ACTIVE in UI sidebar.js:1197:15
+Loading bundles from API... background.js:87:21
+Tab 601 update - URL changed: https://www.service-public.gouv.fr/particuliers/vosdroits/R47917, Status: loading, Current status: loading background.js:437:13
+Tab 601 URL changed to https://www.service-public.gouv.fr/particuliers/vosdroits/R47917, waiting for page to complete background.js:448:17
+Tab 603 update - URL changed: https://www.service-public.gouv.fr/particuliers/vosdroits/F1344, Status: loading, Current status: loading background.js:437:13
+Tab 603 URL changed to https://www.service-public.gouv.fr/particuliers/vosdroits/F1344, waiting for page to complete background.js:448:17
+Bundles loaded successfully: 2 bundles background.js:89:21
+Tab 602 update - URL changed: https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation, Status: loading, Current status: loading background.js:437:13
+Tab 602 URL changed to https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation, waiting for page to complete background.js:448:17
+Tab 601 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Tab 604 update - URL changed: https://www.service-public.gouv.fr/simulateur/calcul/14011, Status: loading, Current status: loading background.js:437:13
+Tab 604 URL changed to https://www.service-public.gouv.fr/simulateur/calcul/14011, waiting for page to complete background.js:448:17
+Tab 603 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Found 4 bookmarks for bundle 1 api.js:158:15
+Tab 601 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Tab 602 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Tab 604 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Tab 603 update - URL changed: undefined, Status: complete, Current status: complete background.js:437:13
+Tab 603 - Processing: URL=https://www.service-public.gouv.fr/particuliers/vosdroits/F1344, isUrlChangedTab=true, isPending=false background.js:475:13
+Tab 603 mapping: bookmarkId=36, hasMapping=true background.js:479:15
+Updating existing bookmark 36 for tab 603 background.js:483:17
+Updating bookmark 36 with fields: url, title api.js:189:13
+Successfully updated bookmark for tab 603 (tags preserved) background.js:493:17
+Bookmark changed, refreshing sidebar... 4 sidebar.js:62:17
+Loading bundles from API... 4 background.js:87:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Tab 603 update - URL changed: undefined, Status: undefined, Current status: complete background.js:437:13
+Bundles loaded successfully: 2 bundles 2 background.js:89:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Tab 604 update - URL changed: undefined, Status: complete, Current status: complete background.js:437:13
+Tab 604 - Processing: URL=https://www.service-public.gouv.fr/simulateur/calcul/14011, isUrlChangedTab=true, isPending=true background.js:475:13
+Tab 604 mapping: bookmarkId=42, hasMapping=true background.js:479:15
+Updating existing bookmark 42 for tab 604 background.js:483:17
+Updating bookmark 42 with fields: url, title api.js:189:13
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Successfully updated bookmark for tab 604 (tags preserved) background.js:493:17
+Found 4 bookmarks for bundle 1 api.js:158:15
+Bookmark changed, refreshing sidebar... 4 sidebar.js:62:17
+Found 4 bookmarks for bundle 3 api.js:158:15
+Loading bundles from API... 4 background.js:87:21
+Tab 604 update - URL changed: undefined, Status: undefined, Current status: complete background.js:437:13
+Tab 604 - Processing: URL=https://www.service-public.gouv.fr/simulateur/calcul/14011, isUrlChangedTab=false, isPending=true background.js:475:13
+Tab 604 mapping: bookmarkId=42, hasMapping=true background.js:479:15
+Updating existing bookmark 42 for tab 604 background.js:483:17
+Updating bookmark 42 with fields: url, title api.js:189:13
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Tab 601 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Bundles loaded successfully: 2 bundles background.js:89:21
+Successfully updated bookmark for tab 604 (tags preserved) background.js:493:17
+Found 4 bookmarks for bundle 1 api.js:158:15
+Bookmark changed, refreshing sidebar... 4 sidebar.js:62:17
+Tab 601 update - URL changed: undefined, Status: complete, Current status: complete background.js:437:13
+Tab 601 - Processing: URL=https://www.service-public.gouv.fr/particuliers/vosdroits/R47917, isUrlChangedTab=true, isPending=false background.js:475:13
+Tab 601 mapping: bookmarkId=34, hasMapping=true background.js:479:15
+Updating existing bookmark 34 for tab 601 background.js:483:17
+Updating bookmark 34 with fields: url, title api.js:189:13
+Loading bundles from API... 4 background.js:87:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Successfully updated bookmark for tab 601 (tags preserved) background.js:493:17
+Bundles loaded successfully: 2 bundles 2 background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Tab 602 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Bookmark changed, refreshing sidebar... 2 sidebar.js:62:17
+Bookmark changed, refreshing sidebar... 2 sidebar.js:62:17
+Loading bundles from API... 4 background.js:87:21
+Found 4 bookmarks for bundle 3 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bundles loaded successfully: 2 bundles 3 background.js:89:21
+Found 4 bookmarks for bundle 1 2 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 3 2 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 2 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Tab 602 update - URL changed: undefined, Status: complete, Current status: complete background.js:437:13
+Tab 602 - Processing: URL=https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation, isUrlChangedTab=true, isPending=false background.js:475:13
+Tab 602 mapping: bookmarkId=35, hasMapping=true background.js:479:15
+Updating existing bookmark 35 for tab 602 background.js:483:17
+Updating bookmark 35 with fields: url, title api.js:189:13
+Successfully updated bookmark for tab 602 (tags preserved) background.js:493:17
+Bookmark changed, refreshing sidebar... 4 sidebar.js:62:17
+Loading bundles from API... 4 background.js:87:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Tab 602 update - URL changed: undefined, Status: undefined, Current status: complete background.js:437:13
+Tab 603 update - URL changed: undefined, Status: undefined, Current status: complete background.js:437:13
+Tab 604 update - URL changed: undefined, Status: undefined, Current status: complete background.js:437:13
+Tab 604 - Processing: URL=https://www.service-public.gouv.fr/simulateur/calcul/14011, isUrlChangedTab=false, isPending=true background.js:475:13
+Tab 604 mapping: bookmarkId=42, hasMapping=true background.js:479:15
+Updating existing bookmark 42 for tab 604 background.js:483:17
+Updating bookmark 42 with fields: url, title api.js:189:13
+Successfully updated bookmark for tab 604 (tags preserved) background.js:493:17
+Bookmark changed, refreshing sidebar... 4 sidebar.js:62:17
+Loading bundles from API... 4 background.js:87:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Bundles loaded successfully: 2 bundles background.js:89:21
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+Found 4 bookmarks for bundle 1 api.js:158:15
+Found 4 bookmarks for bundle 3 api.js:158:15
+Bookmark data: 
+Object { id: 7, url: "https://www.youtube.com/watch?v=pCpyudPjnTc", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 12, url: "https://tabs.ultimate-guitar.com/tab/the-black-mages/those-who-fight-further-guitar-pro-1700325", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 14, url: "https://tabs.ultimate-guitar.com/tab/rage-against-the-machine/killing-in-the-name-official-2238297", tag_names: (2) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 41, url: "https://www.youtube.com/watch?v=EK8Z_Y1UBjU&list=RDEK8Z_Y1UBjU&start_radio=1", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 34, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/R47917", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 35, url: "https://immatriculation.ants.gouv.fr/demarches-en-ligne/refaire-votre-certificat-dimmatriculation", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 36, url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1344", tag_names: (1) […] }
+sidebar.js:1409:15
+Bookmark data: 
+Object { id: 42, url: "https://www.service-public.gouv.fr/simulateur/calcul/14011", tag_names: (1) […] }
+sidebar.js:1409:15
+=== getSessionStatus called === background.js:113:19
+Session active: true background.js:114:19
+Active window ID: 10234 background.js:115:19
+Loading bundles from API... background.js:87:21
+Window comparison - Current: 10234, Session: 10234, Match: true background.js:123:23
+Result: ACTIVE IN THIS WINDOW background.js:124:23
+Sending response: 
+Object { success: true, data: {…} }
+background.js:142:19
+=== End getSessionStatus ===
+background.js:143:19
+Bundles loaded successfully: 2 bundles background.js:89:21
+=== getSessionStatus called === background.js:113:19
+Session active: true background.js:114:19
+Active window ID: 10234 background.js:115:19
+Loading bundles from API... background.js:87:21
+Window comparison - Current: 16, Session: 10234, Match: false background.js:123:23
+Result: NOT ACTIVE IN THIS WINDOW background.js:124:23
+Sending response: 
+Object { success: true, data: {…} }
+background.js:142:19
+=== End getSessionStatus ===
+background.js:143:19
+Bundles loaded successfully: 2 bundles background.js:89:21
+Tab created event received 4 sidebar.js:77:15
+Tab created: about:newtab in window 16, Session active: true, Valid URL: false background.js:366:13
+Skipping tab - different window (16 vs 10234) background.js:371:17
+Tab 605 update - URL changed: undefined, Status: loading, Current status: loading background.js:437:13
+Tab 605 update - URL changed: undefined, Status: undefined, Current status: loading background.js:437:13
+Tab 605 update - URL changed: https://www.qwant.com/?client=brz-moz&q=how+to+export+firefox+consol+logs+to+a+file, Status: loading, Current status: loading background.js:437:13
+Tab 605 update - URL changed: undefined, Status: undefined, Current status: loading 3 background.js:437:13
+Tab 605 update - URL changed: https://www.qwant.com/?client=brz-moz&q=how+to+export+firefox+consol+logs+to+a+file&t=web, Status: loading, Current status: loading background.js:437:13
+Tab 605 update - URL changed: undefined, Status: complete, Current status: complete background.js:437:13
