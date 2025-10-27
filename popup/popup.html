@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkTabs</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <h1>LinkTabs</h1>
+            <div class="session-status" id="sessionStatus">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span class="status-text" id="statusText">No active session</span>
+            </div>
+        </header>
+
+        <main class="popup-main">
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading bundles...</p>
+            </div>
+
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <p id="errorMessage">Error loading data</p>
+                <button id="retryBtn" class="btn btn-secondary">Retry</button>
+            </div>
+
+            <div id="notConfiguredState" class="not-configured-state hidden">
+                <div class="config-icon">⚙️</div>
+                <p>LinkTabs is not configured yet.</p>
+                <p>Please set up your Linkding server connection.</p>
+                <button id="openOptions" class="btn btn-primary">Open Settings</button>
+            </div>
+
+            <div id="mainContent" class="main-content hidden">
+                <div class="session-controls">
+                    <button id="endSessionBtn" class="btn btn-danger hidden">End Session</button>
+                </div>
+
+                <div class="bundles-section">
+                    <div class="section-header">
+                        <h2>Bundles</h2>
+                        <button id="refreshBtn" class="btn btn-icon" title="Refresh bundles">
+                            <span>🔄</span>
+                        </button>
+                    </div>
+                    
+                    <div id="bundlesList" class="bundles-list">
+                        <!-- Bundles will be populated here -->
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button id="openSidebar" class="btn btn-secondary">Open Sidebar</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../common/storage.js"></script>
+    <script src="../common/api.js"></script>
+    <script src="../common/utils.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

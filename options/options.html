@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkTabs - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LinkTabs Settings</h1>
+            <p>Configure your Linkding server connection</p>
+        </header>
+
+        <main>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="linkdingUrl">Linkding Server URL</label>
+                    <input type="url" id="linkdingUrl" placeholder="https://your-linkding-server.com" required>
+                    <small>Enter the full URL of your Linkding server (e.g., https://bookmarks.example.com)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="apiToken">API Token</label>
+                    <div class="input-group">
+                        <input type="password" id="apiToken" placeholder="Your API token" required>
+                        <button type="button" id="toggleToken" class="toggle-btn">Show</button>
+                    </div>
+                    <small>
+                        Get your API token from your Linkding server's Settings page.
+                        <a href="#" id="helpLink">How to find your API token?</a>
+                    </small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="testConnection" class="btn btn-secondary">Test Connection</button>
+                    <button type="button" id="debugStorage" class="btn btn-secondary">Debug Storage</button>
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+            </form>
+
+            <div id="connectionStatus" class="status-message hidden">
+                <div class="status-content">
+                    <span class="status-icon"></span>
+                    <span class="status-text"></span>
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3>Getting Started</h3>
+                <ol>
+                    <li>Install and set up your Linkding server</li>
+                    <li>Log into your Linkding web interface</li>
+                    <li>Go to Settings and copy your API token</li>
+                    <li>Enter your server URL and API token above</li>
+                    <li>Test the connection and save your settings</li>
+                </ol>
+
+                <h3>Features</h3>
+                <ul>
+                    <li><strong>Session Management:</strong> Start sessions with bundles to automatically open all bookmarks</li>
+                    <li><strong>Auto-tracking:</strong> New tabs are automatically added to the active bundle</li>
+                    <li><strong>Tab Management:</strong> Closing tabs removes them from the bundle</li>
+                    <li><strong>Bundle Control:</strong> Use the popup or sidebar to manage your sessions</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="../common/storage.js"></script>
+    <script src="../common/api.js"></script>
+    <script src="../common/utils.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>

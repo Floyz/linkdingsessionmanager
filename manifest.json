@@ -1,0 +1,67 @@
+{
+  "manifest_version": 2,
+  "name": "LinkTabs",
+  "version": "1.0.0",
+  "description": "Firefox extension for managing tab sessions with Linkding bookmark server",
+  "applications": {
+    "gecko": {
+      "id": "linktabs@example.com"
+    }
+  },
+  
+  "permissions": [
+    "tabs",
+    "storage",
+    "notifications",
+    "webRequest",
+    "<all_urls>"
+  ],
+  
+  "background": {
+    "scripts": [
+      "common/storage.js",
+      "common/api.js",
+      "common/utils.js",
+      "background/background.js"
+    ],
+    "persistent": true
+  },
+  
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "LinkTabs - Session Manager",
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "32": "icons/icon-32.svg",
+      "48": "icons/icon-48.svg",
+      "128": "icons/icon-128.svg"
+    }
+  },
+  
+  "sidebar_action": {
+    "default_panel": "sidebar/sidebar.html",
+    "default_title": "LinkTabs - Bundle Manager",
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "32": "icons/icon-32.svg",
+      "48": "icons/icon-48.svg",
+      "128": "icons/icon-128.svg"
+    }
+  },
+  
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  
+  "icons": {
+    "16": "icons/icon-16.svg",
+    "32": "icons/icon-32.svg",
+    "48": "icons/icon-48.svg",
+    "128": "icons/icon-128.svg"
+  },
+  
+  "web_accessible_resources": [
+    "common/*"
+  ]
+}

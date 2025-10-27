@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkTabs - Bundle Manager</title>
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+    <div class="sidebar-container">
+        <header class="sidebar-header">
+            <h1>LinkTabs</h1>
+            <div class="session-status" id="sessionStatus">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span class="status-text" id="statusText">No active session</span>
+            </div>
+        </header>
+
+        <main class="sidebar-main">
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <p id="errorMessage">Error loading data</p>
+                <button id="retryBtn" class="btn btn-secondary">Retry</button>
+            </div>
+
+            <div id="notConfiguredState" class="not-configured-state hidden">
+                <div class="config-icon">⚙️</div>
+                <p>LinkTabs is not configured yet.</p>
+                <p>Please set up your Linkding server connection.</p>
+                <button id="openOptions" class="btn btn-primary">Open Settings</button>
+            </div>
+
+            <div id="mainContent" class="main-content hidden">
+                <div class="session-controls">
+                    <button id="endSessionBtn" class="btn btn-danger hidden">End Session</button>
+                </div>
+
+                <div class="bundles-section">
+                    <div class="section-header">
+                        <h2>Bundles</h2>
+                        <button id="refreshBtn" class="btn btn-icon" title="Refresh bundles">
+                            <span>🔄</span>
+                        </button>
+                    </div>
+                    
+                    <div id="bundlesList" class="bundles-list">
+                        <!-- Bundles will be populated here -->
+                    </div>
+                </div>
+
+                <div class="current-tab-section">
+                    <h3>Current Tab</h3>
+                    <div id="currentTabInfo" class="current-tab-info">
+                        <p class="tab-url" id="currentTabUrl">No active tab</p>
+                        <div id="activeBundleHint" class="active-bundle-hint hidden">
+                            <span class="hint-icon">ℹ️</span>
+                            <span class="hint-text">Will be added to active session bundle</span>
+                        </div>
+                        <div class="tab-actions">
+                            <button id="addToBundleBtn" class="btn btn-primary btn-sm" disabled>
+                                Add to Bundle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../common/storage.js"></script>
+    <script src="../common/api.js"></script>
+    <script src="../common/utils.js"></script>
+    <script src="sidebar.js"></script>
+</body>
+</html>
