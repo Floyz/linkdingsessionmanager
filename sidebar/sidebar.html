@@ -3,29 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkTabs - Bundle Manager</title>
+    <title>Tab Sessions Manager</title>
     <link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
     <div class="sidebar-container">
         <header class="sidebar-header">
             <div class="header-content">
-                <h1>LinkTabs</h1>
+                <h1>Tab Sessions Manager</h1>
                 <button id="openSettings" class="btn-settings" title="Open settings">
                     ⚙️
                 </button>
             </div>
             <div class="mode-switcher">
                 <button id="modeBundles" class="mode-btn active" data-mode="bundles">
-                    📦 Bundles
+                    📦 Sessions
                 </button>
                 <button id="modeAllBookmarks" class="mode-btn" data-mode="all-bookmarks">
                     🔖 All Bookmarks
                 </button>
-            </div>
-            <div class="session-status" id="sessionStatus">
-                <span class="status-indicator" id="statusIndicator"></span>
-                <span class="status-text" id="statusText">No active session</span>
             </div>
         </header>
 
@@ -43,7 +39,7 @@
 
             <div id="notConfiguredState" class="not-configured-state hidden">
                 <div class="config-icon">⚙️</div>
-                <p>LinkTabs is not configured yet.</p>
+                <p>Tab Sessions Manager is not configured yet.</p>
                 <p>Please set up your Linkding server connection.</p>
                 <button id="openOptions" class="btn btn-primary">Open Settings</button>
             </div>
@@ -58,18 +54,18 @@
                     </div>
                     <div class="session-actions">
                         <button id="endSessionBtn" class="btn btn-danger hidden">End Session</button>
-                        <button id="quickStartBtn" class="btn btn-primary">Quick Start Session</button>
+                        <button id="quickStartBtn" class="btn btn-primary">Create New Session</button>
                     </div>
                 </div>
 
                 <div class="search-section">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search bookmarks...">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search sessions...">
                 </div>
 
                 <div class="bundles-section">
                     <div class="section-header">
-                        <h2>Bundles</h2>
-                        <button id="refreshBtn" class="btn btn-icon" title="Refresh bundles">
+                        <h2>Sessions</h2>
+                        <button id="refreshBtn" class="btn btn-icon" title="Refresh sessions">
                             <span>🔄</span>
                         </button>
                     </div>

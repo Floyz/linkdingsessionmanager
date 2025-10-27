@@ -8,11 +8,11 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background-color: #f8f9fa;
-  color: #333;
-  line-height: 1.4;
-  width: 380px;
-  min-height: 500px;
+  background-color: #f5f8fa;
+  color: #1c2329;
+  line-height: 1.5;
+  width: 400px;
+  min-height: 600px;
 }
 
 .popup-container {
@@ -128,6 +128,46 @@ body {
   color: #555;
 }
 
+.mode-switcher {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 6px 12px;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+}
+
+.mode-content {
+  display: block;
+}
+
+.mode-content.hidden {
+  display: none;
+}
+
 .session-controls {
   margin-bottom: 25px;
   text-align: center;
@@ -160,44 +200,54 @@ body {
 }
 
 .btn-primary {
-  background-color: #3498db;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .btn-primary:hover {
-  background-color: #2980b9;
+  background: linear-gradient(135deg, #5568d3 0%, #653984 100%);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
 }
 
 .btn-secondary {
   background-color: #95a5a6;
   color: white;
+  box-shadow: 0 2px 8px rgba(149, 165, 166, 0.2);
 }
 
 .btn-secondary:hover {
   background-color: #7f8c8d;
+  box-shadow: 0 4px 12px rgba(149, 165, 166, 0.3);
+  transform: translateY(-2px);
 }
 
 .btn-danger {
-  background-color: #e74c3c;
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
   color: white;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
 }
 
 .btn-danger:hover {
-  background-color: #c0392b;
+  background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+  box-shadow: 0 6px 16px rgba(231, 76, 60, 0.4);
+  transform: translateY(-2px);
 }
 
 .btn-icon {
-  background: none;
-  border: 1px solid #e1e8ed;
-  padding: 8px;
-  border-radius: 4px;
-  color: #7f8c8d;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #667eea;
+  font-size: 1rem;
+  transition: all 0.3s ease;
 }
 
 .btn-icon:hover {
-  background-color: #f8f9fa;
-  border-color: #3498db;
-  color: #3498db;
+  background: rgba(102, 126, 234, 0.1);
+  transform: scale(1.1);
 }
 
 .btn-sm {
@@ -221,21 +271,24 @@ body {
 
 .bundle-item {
   background: white;
-  border: 1px solid #e1e8ed;
-  border-radius: 8px;
-  padding: 15px;
-  margin-bottom: 12px;
+  border: 2px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .bundle-item:hover {
   border-color: #3498db;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+  transform: translateY(-2px);
 }
 
 .bundle-item.active {
   border-color: #2ecc71;
-  background-color: #f8fff9;
+  background: linear-gradient(135deg, #f0fff4 0%, #e8f5e9 100%);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
 }
 
 .bundle-item.disabled {
@@ -251,7 +304,23 @@ body {
   font-size: 1rem;
   font-weight: 600;
   color: #2c3e50;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.bundle-details {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.detail-value {
+  color: #555;
 }
 
 .bundle-description {
@@ -267,12 +336,15 @@ body {
 }
 
 .tag {
-  background-color: #ecf0f1;
-  color: #2c3e50;
-  padding: 2px 6px;
-  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 16px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
+  display: inline-block;
+  margin-right: 4px;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
 }
 
 .bundle-actions {
@@ -326,4 +398,118 @@ body {
 
 .bundles-list::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
+}
+
+.search-section {
+  margin-bottom: 15px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.bundle-bookmarks {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e1e8ed;
+}
+
+.bookmark-item {
+  padding: 8px;
+  margin-bottom: 5px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.bookmark-item h4 {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.bookmark-url {
+  font-size: 0.75rem;
+  color: #666;
+  word-break: break-all;
+}
+
+.all-bookmarks-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.bookmark-item-editable {
+  background: white;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.bookmark-item-editable:hover {
+  border-color: #3498db;
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+}
+
+.bookmark-editable-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bookmark-editable-info {
+  flex: 1;
+}
+
+.bookmark-title-editable {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.bookmark-url-editable {
+  color: #3498db;
+  text-decoration: none;
+  font-size: 0.85rem;
+  word-break: break-all;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.bookmark-url-editable:hover {
+  text-decoration: underline;
+}
+
+.bookmark-description-editable,
+.bookmark-notes-editable {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+}
+
+.bookmark-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.bookmark-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.bookmark-editable-actions {
+  display: flex;
+  gap: 4px;
 }

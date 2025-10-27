@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "LinkTabs",
+  "name": "Tab Sessions Manager",
   "version": "1.0.0",
   "description": "Firefox extension for managing tab sessions with Linkding bookmark server",
   "applications": {
@@ -29,7 +29,7 @@
   
   "browser_action": {
     "default_popup": "popup/popup.html",
-    "default_title": "LinkTabs - Session Manager",
+    "default_title": "Tab Sessions Manager",
     "default_icon": {
       "16": "icons/icon-16.svg",
       "32": "icons/icon-32.svg",
@@ -40,7 +40,7 @@
   
   "sidebar_action": {
     "default_panel": "sidebar/sidebar.html",
-    "default_title": "LinkTabs - Bundle Manager",
+    "default_title": "Tab Sessions Manager",
     "default_icon": {
       "16": "icons/icon-16.svg",
       "32": "icons/icon-32.svg",

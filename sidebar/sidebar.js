@@ -129,12 +129,7 @@ class SidebarManager {
     this.notConfiguredState = document.getElementById('notConfiguredState');
     this.mainContent = document.getElementById('mainContent');
     
-    // Session status (old elements - for header)
-    this.sessionStatus = document.getElementById('sessionStatus');
-    this.statusIndicator = document.getElementById('statusIndicator');
-    this.statusText = document.getElementById('statusText');
-    
-    // Session status (new elements - for session controls section)
+    // Session status (only use session controls section)
     this.sessionStatusDisplay = document.getElementById('sessionStatusDisplay');
     this.sessionStatusIcon = document.getElementById('sessionStatusIcon');
     this.sessionStatusText = document.getElementById('sessionStatusText');
@@ -668,7 +663,7 @@ class SidebarManager {
       const dialog = document.createElement('div');
       dialog.style.cssText = 'background: white; padding: 25px; border-radius: 12px; max-width: 500px; width: 90%; box-shadow: 0 10px 40px rgba(0,0,0,0.2);';
       dialog.innerHTML = `
-        <h2 style="margin-top: 0;">Quick Start Session</h2>
+        <h2 style="margin-top: 0;">Create New Session</h2>
         <p>Create a new bundle from ${validTabs.length} open tab${validTabs.length > 1 ? 's' : ''}</p>
         
         <div style="margin: 20px 0;">
@@ -1221,10 +1216,6 @@ class SidebarManager {
     
     if (status.isActive) {
       console.log('Setting session as ACTIVE in UI');
-      // Update header status
-      this.statusIndicator.textContent = '🟢';
-      this.statusIndicator.className = 'status-indicator active';
-      this.statusText.textContent = `Active: ${status.bundleName}`;
       
       // Update session controls section status
       if (this.sessionStatusIcon) {
@@ -1243,10 +1234,6 @@ class SidebarManager {
       }
     } else {
       console.log('Setting session as INACTIVE in UI');
-      // Update header status
-      this.statusIndicator.textContent = '⚪';
-      this.statusIndicator.className = 'status-indicator inactive';
-      this.statusText.textContent = 'No active session';
       
       // Update session controls section status
       if (this.sessionStatusIcon) {
@@ -1293,7 +1280,7 @@ class SidebarManager {
       console.log(`Updating quick start button - Total tabs: ${tabs.length}, Valid tabs: ${tabCount}`);
       
       // Update button text with tab count
-      this.quickStartBtn.textContent = `Quick Start Session (${tabCount} tabs)`;
+      this.quickStartBtn.textContent = `Create New Session (${tabCount} tabs)`;
       this.quickStartBtn.classList.remove('hidden');
     } catch (error) {
       console.error('Error updating quick start button:', error);

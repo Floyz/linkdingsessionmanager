@@ -3,28 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkTabs</title>
+    <title>Tab Sessions Manager</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
     <div class="popup-container">
         <header class="popup-header">
             <div class="header-content">
-                <h1>LinkTabs</h1>
+                <h1>Tab Sessions Manager</h1>
                 <button id="openSettings" class="btn-settings" title="Open settings">
                     ⚙️
                 </button>
             </div>
-            <div class="session-status" id="sessionStatus">
-                <span class="status-indicator" id="statusIndicator"></span>
-                <span class="status-text" id="statusText">No active session</span>
+            <div class="mode-switcher">
+                <button id="modeBundles" class="mode-btn active" data-mode="bundles">
+                    📦 Sessions
+                </button>
+                <button id="modeAllBookmarks" class="mode-btn" data-mode="all-bookmarks">
+                    🔖 All Bookmarks
+                </button>
             </div>
         </header>
 
         <main class="popup-main">
             <div id="loadingState" class="loading-state">
                 <div class="spinner"></div>
-                <p>Loading bundles...</p>
+                <p>Loading sessions...</p>
             </div>
 
             <div id="errorState" class="error-state hidden">
@@ -35,7 +39,7 @@
 
             <div id="notConfiguredState" class="not-configured-state hidden">
                 <div class="config-icon">⚙️</div>
-                <p>LinkTabs is not configured yet.</p>
+                <p>Tab Sessions Manager is not configured yet.</p>
                 <p>Please set up your Linkding server connection.</p>
                 <button id="openOptions" class="btn btn-primary">Open Settings</button>
             </div>
@@ -43,24 +47,54 @@
             <div id="mainContent" class="main-content hidden">
                 <div class="session-controls">
                     <button id="endSessionBtn" class="btn btn-danger hidden">End Session</button>
+                    <button id="quickStartBtn" class="btn btn-primary hidden">Create New Session</button>
+                    <button id="openSidebar" class="btn btn-secondary">Open Sidebar</button>
                 </div>
 
+                <!-- Mode: Bundles -->
+                <div id="bundlesMode" class="mode-content">
                 <div class="bundles-section">
                     <div class="section-header">
-                        <h2>Bundles</h2>
-                        <button id="refreshBtn" class="btn btn-icon" title="Refresh bundles">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <h2>Sessions</h2>
+                            <span class="status-indicator" id="statusIndicator2"></span>
+                            <span class="status-text" id="statusText2">No active session</span>
+                        </div>
+                        <button id="refreshBtn" class="btn btn-icon" title="Refresh sessions">
                             <span>🔄</span>
                         </button>
+                    </div>
+                    
+                    <div class="search-section">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search sessions...">
                     </div>
                     
                     <div id="bundlesList" class="bundles-list">
                         <!-- Bundles will be populated here -->
                     </div>
                 </div>
-
-                <div class="quick-actions">
-                    <button id="openSidebar" class="btn btn-secondary">Open Sidebar</button>
                 </div>
+
+                <!-- Mode: All Bookmarks -->
+                <div id="allBookmarksMode" class="mode-content hidden">
+                    <div class="search-section">
+                        <input type="text" id="searchAllInput" class="search-input" placeholder="Search bookmarks by title, URL, tags...">
+                    </div>
+
+                    <div class="all-bookmarks-section">
+                        <div class="section-header">
+                            <h2>All Bookmarks</h2>
+                            <button id="refreshAllBtn" class="btn btn-icon" title="Refresh bookmarks">
+                                <span>🔄</span>
+                            </button>
+                        </div>
+                        
+                        <div id="allBookmarksList" class="all-bookmarks-list">
+                            <!-- All bookmarks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>

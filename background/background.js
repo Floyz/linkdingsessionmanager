@@ -120,9 +120,24 @@ class SessionManager {
           sendResponse({ success: true, data: bookmarks });
           break;
 
+        case 'getAllBookmarks':
+          try {
+            const allBookmarks = await api.getAllBookmarks();
+            sendResponse({ success: true, data: allBookmarks });
+          } catch (error) {
+            console.error('Error loading all bookmarks:', error);
+            sendResponse({ success: false, error: error.message, data: [] });
+          }
+          break;
+
         case 'startSession':
           const result = await this.startSession(message.bundleId);
           sendResponse(result);
+          break;
+
+        case 'quickStartSession':
+          const quickResult = await this.createQuickStartSession(message.bundleName, message.tag, message.tabs);
+          sendResponse(quickResult);
           break;
 
         case 'endSession':
@@ -164,6 +179,36 @@ class SessionManager {
         case 'removeBookmarkFromBundle':
           const removeResult = await this.removeBookmarkFromBundle(message.bookmarkId);
           sendResponse(removeResult);
+          break;
+
+        case 'updateBundle':
+          try {
+            await api.updateBundle(message.bundleId, message.bundleData);
+            sendResponse({ success: true });
+          } catch (error) {
+            console.error('Error updating bundle:', error);
+            sendResponse({ success: false, error: error.message });
+          }
+          break;
+
+        case 'updateBookmark':
+          try {
+            await api.updateBookmark(message.bookmarkId, message.bookmarkData);
+            sendResponse({ success: true });
+          } catch (error) {
+            console.error('Error updating bookmark:', error);
+            sendResponse({ success: false, error: error.message });
+          }
+          break;
+
+        case 'deleteBookmark':
+          try {
+            await api.deleteBookmark(message.bookmarkId);
+            sendResponse({ success: true });
+          } catch (error) {
+            console.error('Error deleting bookmark:', error);
+            sendResponse({ success: false, error: error.message });
+          }
           break;
 
         case 'preferencesUpdated':
@@ -406,6 +451,37 @@ class SessionManager {
       return { success: true, data: { closedTabs: trackedTabs.length } };
     } catch (error) {
       console.error('Error ending session:', error);
+      return { success: false, error: error.message };
+    }
+  }
+
+  async createQuickStartSession(bundleName, tag, tabs) {
+    try {
+      // Create bundle
+      const bundle = await api.createBundle({ name: bundleName, tag: tag });
+      
+      // Add bookmarks for each tab
+      for (const tab of tabs) {
+        await api.createBookmarkForTab(tab.url, tab.title, bundle);
+      }
+      
+      // Small delay to let Linkding process the bookmarks
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Reload bundles to get the new one
+      const bundles = await api.getBundles();
+      const reloadedBundle = bundles.find(b => b.id === bundle.id);
+      
+      if (!reloadedBundle) {
+        throw new Error('Bundle created but not found after reload');
+      }
+      
+      // Start session with the bundle
+      await this.startSession(reloadedBundle.id);
+      
+      return { success: true, data: { bundle: reloadedBundle } };
+    } catch (error) {
+      console.error('Error creating quick start session:', error);
       return { success: false, error: error.message };
     }
   }
